@@ -1,24 +1,659 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>লোকাল চেস গেম</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Nafis Chess Games</title>
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <style>
+        :root {
+            --bg-dark: #161512;
+            --panel-bg: #262421;
+            --accent: #81b64c;
+            --accent-hover: #95cc5c;
+            --text-main: #ffffff;
+            --text-muted: #bababa;
+            --border-color: #3c3a37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ================= WELCOME SCREEN ================= */
+        #welcome-screen {
+            background: var(--panel-bg);
+            padding: 50px 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-color);
+            max-width: 480px;
+            width: 90%;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            color: var(--accent);
+            text-shadow: 0 4px 15px rgba(129, 182, 76, 0.3);
+        }
+
+        #welcome-screen h1 {
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.4px;
+        }
+
+        #welcome-screen p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        .elo-container {
+            background: var(--bg-dark);
+            padding: 24px 20px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border-color);
+        }
+
+        .elo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .level-badge {
+            background: var(--accent);
+            color: #161512;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #3c3a37;
+            border-radius: 5px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--accent);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        .elo-rating-text {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .btn-start {
+            width: 100%;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            background-color: var(--accent);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #5d8734;
+            transition: all 0.15s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-start:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-start:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #5d8734;
+        }
+
+        /* ================= GAME SCREEN ================= */
+        #game-screen {
+            display: none;
+            width: 100%;
+            max-width: 1050px;
+            padding: 20px;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .board-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .player-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--panel-bg);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: #3c3a37;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .player-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .player-elo {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #555;
+        }
+
+        .status-dot.active {
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        #myBoard {
+            width: 100%;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .side-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 360px;
+            height: 615px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1e1c19;
+        }
+
+        .panel-header h3 {
+            font-size: 16px;
+            color: var(--accent);
+        }
+
+        .game-status-banner {
+            padding: 12px;
+            text-align: center;
+            background: #302e2b;
+            font-size: 14px;
+            font-weight: 600;
+            color: #f0d9b5;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .move-history {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        .move-row {
+            display: flex;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .move-row:nth-child(even) {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .move-num { width: 40px; color: #777; }
+        .move-white { width: 100px; color: #fff; }
+        .move-black { width: 100px; color: #fff; }
+
+        .panel-controls {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #1e1c19;
+        }
+
+        .btn-control {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            background: #302e2b;
+            color: #fff;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-control:hover {
+            background: #3e3b38;
+        }
+
+        .btn-danger {
+            background: #5c2828;
+            border-color: #7a3535;
+        }
+
+        .btn-danger:hover {
+            background: #753333;
+        }
+
+        @media (max-width: 920px) {
+            .side-panel {
+                height: 350px;
+                max-width: 520px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h3>লোকাল স্টকফিশ চেস</h3>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-    <script src="a.js"></script>
-    <script>
-        const game = new Chess();
-        const stockfish = new Worker('a.js');
 
-        stockfish.onmessage = function(event) {
-            console.log('Engine:', event.data);
+    <!-- ================= WELCOME SCREEN ================= -->
+    <div id="welcome-screen">
+        <div class="logo-icon">♞</div>
+        <h1>Welcome to Nafis Chess Games</h1>
+        <p>Choose a level from 1 to 10 and jump straight into the match</p>
+
+        <div class="elo-container">
+            <div class="elo-header">
+                <span>Elo Control</span>
+                <span class="level-badge" id="level-display">Level 5</span>
+            </div>
+            <input type="range" id="elo-slider" min="1" max="10" value="5">
+            <div class="elo-rating-text" id="elo-estimate">Estimated Rating: ~1500 Elo</div>
+        </div>
+
+        <button class="btn-start" id="start-btn">Start</button>
+    </div>
+
+    <!-- ================= GAME SCREEN ================= -->
+    <div id="game-screen">
+        <div class="board-section">
+            <div class="player-bar">
+                <div class="player-info">
+                    <div class="avatar">🤖</div>
+                    <div>
+                        <div class="player-name" id="bot-name">Nafis Engine (Level 5)</div>
+                        <div class="player-elo" id="bot-elo">~1500 Elo</div>
+                    </div>
+                </div>
+                <div class="status-dot" id="bot-turn-dot"></div>
+            </div>
+
+            <div id="myBoard"></div>
+
+            <div class="player-bar">
+                <div class="player-info">
+                    <div class="avatar">👑</div>
+                    <div>
+                        <div class="player-name">Nafis (You)</div>
+                        <div class="player-elo">White Pieces</div>
+                    </div>
+                </div>
+                <div class="status-dot active" id="player-turn-dot"></div>
+            </div>
+        </div>
+
+        <div class="side-panel">
+            <div class="panel-header">
+                <h3>Nafis Chess Arena</h3>
+                <span id="header-level-tag" style="font-size: 12px; color: #bababa;">LVL 5</span>
+            </div>
+
+            <div class="game-status-banner" id="game-status">
+                Your Turn (White to move)
+            </div>
+
+            <div class="move-history" id="move-history"></div>
+
+            <div class="panel-controls">
+                <button class="btn-control" id="reset-btn">↻ Restart</button>
+                <button class="btn-control btn-danger" id="menu-btn">☰ Level</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="chess.js"></script>
+    <script src="a.js"></script>
+
+    <script>
+        const eloMap = {
+            1: 600,  2: 850,  3: 1100, 4: 1300, 5: 1500,
+            6: 1750, 7: 2000, 8: 2250, 9: 2500, 10: 2800
         };
 
-        stockfish.postMessage('ucinewgame');
-        stockfish.postMessage('position startpos');
-        stockfish.postMessage('go depth 10');
+        // লেভেল অনুযায়ী সার্চ ডেপথ এবং ভুলে যাওয়ার প্রবণতা (যাতে ১ থেকে ১০ লেভেলের শক্তি আলাদা বোঝা যায়)
+        const levelConfig = {
+            1:  { depth: 1, mistakeChance: 0.70 },
+            2:  { depth: 1, mistakeChance: 0.50 },
+            3:  { depth: 2, mistakeChance: 0.35 },
+            4:  { depth: 2, mistakeChance: 0.22 },
+            5:  { depth: 2, mistakeChance: 0.12 },
+            6:  { depth: 3, mistakeChance: 0.08 },
+            7:  { depth: 3, mistakeChance: 0.04 },
+            8:  { depth: 3, mistakeChance: 0.01 },
+            9:  { depth: 4, mistakeChance: 0.00 },
+            10: { depth: 4, mistakeChance: 0.00 }
+        };
+
+        const pieceValues = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+
+        let selectedLevel = 5;
+        let board = null;
+        let game = new Chess();
+
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const eloSlider = document.getElementById('elo-slider');
+        const levelDisplay = document.getElementById('level-display');
+        const eloEstimate = document.getElementById('elo-estimate');
+        const startBtn = document.getElementById('start-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const menuBtn = document.getElementById('menu-btn');
+        const statusEl = document.getElementById('game-status');
+        const moveHistoryEl = document.getElementById('move-history');
+
+        eloSlider.addEventListener('input', function () {
+            selectedLevel = parseInt(this.value);
+            levelDisplay.textContent = `Level ${selectedLevel}`;
+            eloEstimate.textContent = `Estimated Rating: ~${eloMap[selectedLevel]} Elo`;
+        });
+
+        startBtn.addEventListener('click', function () {
+            welcomeScreen.style.display = 'none';
+            gameScreen.style.display = 'flex';
+
+            document.getElementById('bot-name').textContent = `Nafis Engine (Level ${selectedLevel})`;
+            document.getElementById('bot-elo').textContent = `~${eloMap[selectedLevel]} Elo`;
+            document.getElementById('header-level-tag').textContent = `LVL ${selectedLevel}`;
+
+            initGame();
+        });
+
+        function initGame() {
+            game.reset();
+            moveHistoryEl.innerHTML = '';
+            updateStatus();
+
+            const config = {
+                draggable: true,
+                position: 'start',
+                pieceTheme: 'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png',
+                onDragStart: onDragStart,
+                onDrop: onDrop,
+                onSnapEnd: onSnapEnd
+            };
+
+            if (board) board.destroy();
+            board = Chessboard('myBoard', config);
+            $(window).resize(board.resize);
+        }
+
+        function onDragStart(source, piece) {
+            if (game.game_over()) return false;
+            if (piece.search(/^b/) !== -1) return false;
+        }
+
+        function onDrop(source, target) {
+            const move = game.move({
+                from: source,
+                to: target,
+                promotion: 'q'
+            });
+
+            if (move === null) return 'snapback';
+
+            updateMoveHistory();
+            updateStatus();
+
+            if (!game.game_over()) {
+                window.setTimeout(triggerEngineMove, 180);
+            }
+        }
+
+        function onSnapEnd() {
+            board.position(game.fen());
+        }
+
+        function evaluateBoard(boardState) {
+            let total = 0;
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 8; col++) {
+                    const sq = boardState[row][col];
+                    if (sq) {
+                        const val = pieceValues[sq.type] || 0;
+                        total += sq.color === 'w' ? val : -val;
+                    }
+                }
+            }
+            return total;
+        }
+
+        function minimax(depth, alpha, beta, isMaximizing) {
+            if (depth === 0 || game.game_over()) {
+                if (game.in_checkmate()) {
+                    return isMaximizing ? -999999 : 999999;
+                }
+                if (game.in_draw() || game.in_stalemate() || game.in_threefold_repetition()) {
+                    return 0;
+                }
+                return evaluateBoard(game.board());
+            }
+
+            const moves = game.moves();
+            if (isMaximizing) {
+                let best = -Infinity;
+                for (let i = 0; i < moves.length; i++) {
+                    game.move(moves[i]);
+                    best = Math.max(best, minimax(depth - 1, alpha, beta, false));
+                    game.undo();
+                    alpha = Math.max(alpha, best);
+                    if (beta <= alpha) break;
+                }
+                return best;
+            } else {
+                let best = Infinity;
+                for (let i = 0; i < moves.length; i++) {
+                    game.move(moves[i]);
+                    best = Math.min(best, minimax(depth - 1, alpha, beta, true));
+                    game.undo();
+                    beta = Math.min(beta, best);
+                    if (beta <= alpha) break;
+                }
+                return best;
+            }
+        }
+
+        function getBuiltInLevelMove(level) {
+            const moves = game.moves({ verbose: true });
+            if (!moves.length) return null;
+
+            const cfg = levelConfig[level] || levelConfig[5];
+            if (Math.random() < cfg.mistakeChance) {
+                return moves[Math.floor(Math.random() * moves.length)];
+            }
+
+            let bestMove = moves[0];
+            let bestScore = Infinity;
+
+            for (let i = 0; i < moves.length; i++) {
+                game.move(moves[i]);
+                const score = minimax(cfg.depth - 1, -Infinity, Infinity, true);
+                game.undo();
+                if (score < bestScore) {
+                    bestScore = score;
+                    bestMove = moves[i];
+                }
+            }
+            return bestMove;
+        }
+
+        function tryExternalEngineMove(level) {
+            const fen = game.fen();
+            const candidates = [
+                window.getBestMove,
+                window.findBestMove,
+                window.chooseMove,
+                window.engineMove
+            ];
+
+            for (const fn of candidates) {
+                if (typeof fn === 'function') {
+                    const result = fn(fen, level);
+                    if (result) {
+                        const applied = game.move(result, { sloppy: true });
+                        if (applied) return applied;
+                    }
+                }
+            }
+            return null;
+        }
+
+        function triggerEngineMove() {
+            if (game.game_over()) return;
+
+            let move = tryExternalEngineMove(selectedLevel);
+            if (!move) {
+                const chosen = getBuiltInLevelMove(selectedLevel);
+                if (chosen) move = game.move(chosen);
+            }
+
+            if (move) {
+                board.position(game.fen());
+                updateMoveHistory();
+                updateStatus();
+            }
+        }
+
+        function updateMoveHistory() {
+            const history = game.history();
+            let html = '';
+            for (let i = 0; i < history.length; i += 2) {
+                const moveNum = (i / 2) + 1;
+                const whiteMove = history[i] || '';
+                const blackMove = history[i + 1] || '';
+                html += `
+                    <div class="move-row">
+                        <span class="move-num">${moveNum}.</span>
+                        <span class="move-white">${whiteMove}</span>
+                        <span class="move-black">${blackMove}</span>
+                    </div>`;
+            }
+            moveHistoryEl.innerHTML = html;
+            moveHistoryEl.scrollTop = moveHistoryEl.scrollHeight;
+        }
+
+        function updateStatus() {
+            let status = '';
+            const moveColor = game.turn() === 'w' ? 'White' : 'Black';
+
+            document.getElementById('player-turn-dot').classList.toggle('active', game.turn() === 'w');
+            document.getElementById('bot-turn-dot').classList.toggle('active', game.turn() === 'b');
+
+            if (game.in_checkmate()) {
+                status = `Game Over! ${moveColor} is in checkmate.`;
+            } else if (game.in_draw()) {
+                status = 'Game Over! Draw.';
+            } else {
+                status = game.turn() === 'w' ? 'Your Turn (White to move)' : `Engine Thinking (Level ${selectedLevel})...`;
+                if (game.in_check()) {
+                    status += ' — CHECK!';
+                }
+            }
+            statusEl.textContent = status;
+        }
+
+        resetBtn.addEventListener('click', initGame);
+        menuBtn.addEventListener('click', function () {
+            gameScreen.style.display = 'none';
+            welcomeScreen.style.display = 'block';
+        });
     </script>
 </body>
 </html>
