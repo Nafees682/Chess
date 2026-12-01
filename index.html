@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>লোকাল চেস গেম</title>
+</head>
+<body>
+    <h3>লোকাল স্টকফিশ চেস</h3>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="a.js"></script>
+    <script>
+        const game = new Chess();
+        const stockfish = new Worker('a.js');
+
+        stockfish.onmessage = function(event) {
+            console.log('Engine:', event.data);
+        };
+
+        stockfish.postMessage('ucinewgame');
+        stockfish.postMessage('position startpos');
+        stockfish.postMessage('go depth 10');
+    </script>
+</body>
+</html>
