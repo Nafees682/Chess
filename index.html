@@ -1,503 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to Nafis Chess Games</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background: #141311;
-      color: #f3f2ef;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-    }
-
-    .screen {
-      width: 100%;
-      max-width: 900px;
-      background: #22201d;
-      border: 1px solid #36332f;
-      border-radius: 14px;
-      padding: 24px;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    /* Welcome / Setup */
-    #welcome-screen {
-      max-width: 440px;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 24px;
-      margin-bottom: 18px;
-    }
-
-    .control-group {
-      text-align: left;
-      margin-bottom: 18px;
-      background: #181715;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid #2e2b28;
-    }
-
-    label {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 8px;
-      color: #cfc9bf;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: #81b64c;
-      cursor: pointer;
-    }
-
-    .side-select {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .side-btn {
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #3c3834;
-      background: #262421;
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .side-btn.active {
-      background: #81b64c;
-      color: #121210;
-      border-color: #81b64c;
-    }
-
-    .primary-btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 10px;
-      border: none;
-      background: #81b64c;
-      color: #121210;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Game Structure */
-    .game-layout {
-      display: grid;
-      grid-template-columns: minmax(280px, 480px) 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    #board {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      grid-template-rows: repeat(8, 1fr);
-      border: 2px solid #3c3834;
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .sq {
-      display: grid;
-      place-items: center;
-      font-size: clamp(24px, 5vw, 46px);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .sq.light {
-      background: #ebecd0;
-      color: #181818;
-    }
-
-    .sq.dark {
-      background: #779556;
-      color: #181818;
-    }
-
-    .sq.selected {
-      box-shadow: inset 0 0 0 999px rgba(246, 246, 105, 0.7);
-    }
-
-    .sq.if-queued {
-      box-shadow: inset 0 0 0 999px rgba(72, 149, 239, 0.55);
-    }
-
-    .panel {
-      background: #181715;
-      border: 1px solid #2e2b28;
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .status {
-      font-size: 14px;
-      font-weight: 600;
-      color: #e6dfc8;
-    }
-
-    .if-box {
-      font-size: 13px;
-      color: #9ec5ff;
-      background: #1e242d;
-      padding: 8px 10px;
-      border-radius: 6px;
-    }
-
-    .moves {
-      height: 240px;
-      overflow-y: auto;
-      font-family: monospace;
-      font-size: 13px;
-      background: #131210;
-      padding: 10px;
-      border-radius: 6px;
-      border: 1px solid #292623;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .sec-btn {
-      padding: 9px;
-      border-radius: 8px;
-      border: 1px solid #3c3834;
-      background: #262421;
-      color: #fff;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    @media (max-width: 720px) {
-      .game-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nafis Chess Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2b2b2b;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        #game-container {
+            text-align: center;
+        }
+        #chess-board {
+            display: grid;
+            grid-template-columns: repeat(8, 50px);
+            grid-template-rows: repeat(8, 50px);
+            border: 5px solid #000;
+            user-select: none;
+        }
+        .square {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+        }
+        .light { background-color: #eeeed2; color: black; }
+        .dark { background-color: #769656; color: black; }
+        .selected { background-color: #bbcb2b !important; }
+        .controls {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover { background-color: #45a049; }
+    </style>
 </head>
 <body>
 
-  <!-- 1. Welcome Screen -->
-  <div id="welcome-screen" class="screen">
+<div id="game-container">
     <h1>Welcome to Nafis Chess Games</h1>
-
-    <div class="control-group">
-      <label>Choose Your Side</label>
-      <div class="side-select">
-        <button type="button" class="side-btn active" data-side="w">White</button>
-        <button type="button" class="side-btn" data-side="b">Black</button>
-      </div>
+    <div>
+        <label>Pick Side: </label>
+        <button onclick="setPlayerSide('w')">White</button>
+        <button onclick="setPlayerSide('b')">Black</button>
     </div>
-
-    <div class="control-group">
-      <label for="level-range">Level: <span id="level-val">5</span> / 10</label>
-      <input id="level-range" type="range" min="1" max="10" value="5" />
+    <p>Current Turn: <span id="turn-display">White</span></p>
+    <div id="chess-board"></div>
+    <div class="controls">
+        <button onclick="resetGame()">Restart Game</button>
     </div>
+</div>
 
-    <button id="start-btn" class="primary-btn">Start</button>
-  </div>
+<!-- আপনার লোকাল লাইব্রেরি -->
+<script src="chess.js"></script>
+<script>
+    let game = new Chess();
+    let stockfish;
+    let playerSide = 'w'; // ডিফল্ট সাদা
+    let selectedSquare = null;
+    const boardElement = document.getElementById('chess-board');
 
-  <!-- 2. Game Screen -->
-  <div id="game-screen" class="screen">
-    <div class="game-layout">
-      <div id="board"></div>
-
-      <div class="panel">
-        <div class="status" id="status-text">Ready</div>
-        <div class="if-box" id="if-text">If-Move: None (Click to queue your next move ahead)</div>
-        <div class="moves" id="moves-box"></div>
-        <div class="actions">
-          <button type="button" class="sec-btn" id="clear-if-btn">Clear If-Move</button>
-          <button type="button" class="sec-btn" id="restart-btn">Restart</button>
-        </div>
-        <button type="button" class="sec-btn" id="home-btn">Change Side / Level</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Core Dependencies -->
-  <script src="chess.js"></script>
-  <script>
-    const GLYPHS = {
-      wk: "♔", wq: "♕", wr: "♖", wb: "♗", wn: "♘", wp: "♙",
-      bk: "♚", bq: "♛", br: "♜", bb: "♝", bn: "♞", bp: "♟"
-    };
-
-    const chess = new Chess();
-    let engine = null;
-    let playerColor = "w";
-    let level = 5;
-    let selectedSq = null;
-    let queuedIfMove = null; // { from, to, promotion: "q" }
-
-    // Init Stockfish from a.js (Worker or direct global)
-    function initEngine() {
-      if (engine && typeof engine.terminate === "function") {
-        engine.terminate();
-      }
-
-      if (typeof Worker !== "undefined") {
+    // Stockfish ইনিশিয়ালাইজেশন
+    function initStockfish() {
         try {
-          engine = new Worker("a.js");
-          engine.onmessage = (e) => {
-            const line = typeof e.data === "string" ? e.data : (e.data && e.data.line) || "";
-            handleEngineOutput(line);
-          };
-          engine.postMessage("uci");
-          return;
-        } catch (_) {}
-      }
-
-      if (typeof window.STOCKFISH === "function") {
-        const sf = window.STOCKFISH();
-        if (sf && typeof sf.onmessage !== "undefined") {
-          sf.onmessage = (line) => handleEngineOutput(String(line));
-          sf.postMessage("uci");
-          engine = sf;
+            stockfish = new Worker('a.js');
+            stockfish.onmessage = function(event) {
+                let message = event.data;
+                if (message && message.includes('bestmove')) {
+                    let moveUCI = message.split(' ')[1];
+                    let from = moveUCI.substring(0, 2);
+                    let to = moveUCI.substring(2, 4);
+                    
+                    game.move({ from: from, to: to, promotion: 'q' });
+                    renderBoard();
+                    updateTurnDisplay();
+                }
+            };
+            stockfish.postMessage('uci');
+            stockfish.postMessage('isready');
+        } catch (e) {
+            console.error("Stockfish worker loading failed:", e);
+            alert("a.js ফাইলটি লোড করা যাচ্ছে না। পাথ চেক করুন।");
         }
-      }
     }
 
-    function handleEngineOutput(line) {
-      if (!line || !line.startsWith("bestmove")) return;
-      const parts = line.trim().split(/\s+/);
-      const uci = parts[1];
-      if (!uci || uci === "(none)") return;
-
-      const moveObj = {
-        from: uci.slice(0, 2),
-        to: uci.slice(2, 4),
-        promotion: uci.length > 4 ? uci[4] : "q"
-      };
-
-      const applied = chess.move(moveObj);
-      if (applied) {
-        renderAll();
-        tryExecuteQueuedIfMove();
-      }
+    function setPlayerSide(side) {
+        playerSide = side;
+        resetGame();
     }
 
-    function askEngineForMove() {
-      if (chess.game_over()) return;
-      const botColor = playerColor === "w" ? "b" : "w";
-      if (chess.turn() !== botColor) return;
-
-      const depth = Math.max(1, Math.min(12, level));
-      const skill = Math.round(((level - 1) / 9) * 20);
-
-      if (engine && typeof engine.postMessage === "function") {
-        engine.postMessage(`setoption name Skill Level value ${skill}`);
-        engine.postMessage(`position fen ${chess.fen()}`);
-        engine.postMessage(`go depth ${depth}`);
-      }
-    }
-
-    function tryExecuteQueuedIfMove() {
-      if (!queuedIfMove || chess.game_over() || chess.turn() !== playerColor) return;
-      const candidate = { ...queuedIfMove };
-      queuedIfMove = null;
-      const applied = chess.move(candidate);
-      if (applied) {
-        renderAll();
-        if (!chess.game_over()) askEngineForMove();
-      }
-      updateIfText();
-    }
-
-    function coordsToSq(r, c) {
-      const files = "abcdefgh";
-      const displayR = playerColor === "w" ? r : 7 - r;
-      const displayC = playerColor === "w" ? c : 7 - c;
-      return files[displayC] + (8 - displayR);
-    }
-
-    function renderBoard() {
-      const boardEl = document.getElementById("board");
-      boardEl.innerHTML = "";
-      const pos = chess.board();
-
-      for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 8; c++) {
-          const sqName = coordsToSq(r, c);
-          const fileIdx = "abcdefgh".indexOf(sqName[0]);
-          const rankIdx = 8 - parseInt(sqName[1], 10);
-          const piece = pos[rankIdx][fileIdx];
-
-          const cell = document.createElement("div");
-          const isLight = (r + c) % 2 === 0;
-          cell.className = `sq ${isLight ? "light" : "dark"}`;
-          if (selectedSq === sqName) cell.classList.add("selected");
-          if (queuedIfMove && (queuedIfMove.from === sqName || queuedIfMove.to === sqName)) {
-            cell.classList.add("if-queued");
-          }
-
-          if (piece) {
-            cell.textContent = GLYPHS[piece.color + piece.type] || "";
-          }
-
-          cell.addEventListener("click", () => onSquareClick(sqName));
-          boardEl.appendChild(cell);
-        }
-      }
-    }
-
-    function onSquareClick(sq) {
-      if (chess.game_over()) return;
-
-      // Normal move when it's your turn
-      if (chess.turn() === playerColor) {
-        if (!selectedSq) {
-          const p = chess.get(sq);
-          if (p && p.color === playerColor) selectedSq = sq;
-        } else {
-          if (selectedSq === sq) {
-            selectedSq = null;
-          } else {
-            const moved = chess.move({ from: selectedSq, to: sq, promotion: "q" });
-            selectedSq = null;
-            if (moved) {
-              renderAll();
-              if (!chess.game_over()) askEngineForMove();
-              return;
-            }
-            const p = chess.get(sq);
-            if (p && p.color === playerColor) selectedSq = sq;
-          }
-        }
+    function resetGame() {
+        game.reset();
+        selectedSquare = null;
         renderBoard();
-        return;
-      }
-
-      // Queue an "If-Move" while waiting for bot's turn
-      if (!selectedSq) {
-        const p = chess.get(sq);
-        if (p && p.color === playerColor) selectedSq = sq;
-      } else {
-        if (selectedSq !== sq) {
-          queuedIfMove = { from: selectedSq, to: sq, promotion: "q" };
-          selectedSq = null;
-          updateIfText();
-        } else {
-          selectedSq = null;
+        updateTurnDisplay();
+        if (playerSide === 'b') {
+            triggerBotMove();
         }
-      }
-      renderBoard();
     }
 
-    function updateIfText() {
-      const el = document.getElementById("if-text");
-      if (!queuedIfMove) {
-        el.textContent = "If-Move: None (Click to queue your next move ahead)";
-      } else {
-        el.textContent = `If-Move Queued: ${queuedIfMove.from} → ${queuedIfMove.to}`;
-      }
+    function updateTurnDisplay() {
+        document.getElementById('turn-display').innerText = 
+            game.turn() === 'w' ? 'White' : 'Black';
     }
 
-    function renderMoves() {
-      const box = document.getElementById("moves-box");
-      const hist = chess.history();
-      let out = "";
-      for (let i = 0; i < hist.length; i += 2) {
-        out += `${Math.floor(i / 2) + 1}. ${hist[i] || ""}  ${hist[i + 1] || ""}\n`;
-      }
-      box.textContent = out;
-      box.scrollTop = box.scrollHeight;
+    function triggerBotMove() {
+        if (!game.game_over()) {
+            stockfish.postMessage(`position fen ${game.fen()}`);
+            stockfish.postMessage('go depth 10');
+        }
     }
 
-    function renderStatus() {
-      const el = document.getElementById("status-text");
-      if (chess.in_checkmate()) {
-        el.textContent = "Game Over — Checkmate";
-      } else if (chess.in_draw() || chess.in_stalemate() || chess.in_threefold_repetition()) {
-        el.textContent = "Game Over — Draw";
-      } else {
-        const turnName = chess.turn() === "w" ? "White" : "Black";
-        el.textContent = `Turn: ${turnName} | You: ${playerColor === "w" ? "White" : "Black"} | Level ${level}`;
-      }
+    // বোর্ড রেন্ডার করার ফাংশন
+    function renderBoard() {
+        boardElement.innerHTML = '';
+        let boardState = game.board();
+        
+        // বোর্ড ফ্লিপ লজিক
+        let rows = playerSide === 'w' ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
+        let cols = playerSide === 'w' ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
+
+        rows.forEach(r => {
+            cols.forEach(c => {
+                let squareName = String.fromCharCode(97 + c) + (8 - r);
+                let piece = boardState[r][c];
+                let squareDiv = document.createElement('div');
+                
+                squareDiv.className = `square ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
+                squareDiv.dataset.square = squareName;
+                
+                if (selectedSquare === squareName) {
+                    squareDiv.classList.add('selected');
+                }
+
+                if (piece) {
+                    // পিস এর ইউনিকোড সিম্বল
+                    const symbols = {
+                        pw: '♙', rw: '♖', nw: '♘', bw: '♗', qw: '♕', kw: '♔',
+                        pb: '♟', rb: '♜', nb: '♞', bb: '♝', qb: '♛', kb: '♚'
+                    };
+                    squareDiv.innerText = symbols[piece.type + piece.color] || '';
+                }
+
+                squareDiv.addEventListener('click', () => onSquareClick(squareName));
+                boardElement.appendChild(squareDiv);
+            });
+        });
     }
 
-    function renderAll() {
-      renderBoard();
-      renderMoves();
-      renderStatus();
-      updateIfText();
+    function onSquareClick(square) {
+        if (game.turn() !== playerSide || game.game_over()) return;
+
+        if (!selectedSquare) {
+            let piece = game.get(square);
+            if (piece && piece.color === playerSide) {
+                selectedSquare = square;
+                renderBoard();
+            }
+        } else {
+            let move = game.move({
+                from: selectedSquare,
+                to: square,
+                promotion: 'q'
+            });
+
+            if (move) {
+                renderBoard();
+                updateTurnDisplay();
+                selectedSquare = null;
+                setTimeout(triggerBotMove, 250);
+            } else {
+                // অবৈধ মুভ হলে সিলেকশন ক্যানসেল বা নতুন সিলেকশন
+                let piece = game.get(square);
+                selectedSquare = (piece && piece.color === playerSide) ? square : null;
+                renderBoard();
+            }
+        }
     }
 
-    function startGame() {
-      chess.reset();
-      selectedSq = null;
-      queuedIfMove = null;
-      initEngine();
-      renderAll();
-
-      if (playerColor === "b") {
-        askEngineForMove();
-      }
-    }
-
-    // UI Events
-    document.querySelectorAll(".side-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".side-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        playerColor = btn.dataset.side;
-      });
-    });
-
-    const levelRange = document.getElementById("level-range");
-    const levelVal = document.getElementById("level-val");
-    levelRange.addEventListener("input", () => {
-      level = parseInt(levelRange.value, 10);
-      levelVal.textContent = String(level);
-    });
-
-    document.getElementById("start-btn").addEventListener("click", () => {
-      document.getElementById("welcome-screen").classList.add("hidden");
-      document.getElementById("game-screen").classList.remove("hidden");
-      startGame();
-    });
-
-    document.getElementById("restart-btn").addEventListener("click", startGame);
-
-    document.getElementById("clear-if-btn").addEventListener("click", () => {
-      queuedIfMove = null;
-      updateIfText();
-      renderBoard();
-    });
-
-    document.getElementById("home-btn").addEventListener("click", () => {
-      document.getElementById("game-screen").classList.add("hidden");
-      document.getElementById("welcome-screen").classList.remove("hidden");
-    });
-  </script>
+    // গেম শুরু করা
+    initStockfish();
+    resetGame();
+</script>
 </body>
 </html>
