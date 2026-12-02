@@ -1,0 +1,17 @@
+THIRD-PARTY ENGINE NOTICE
+
+Engine: Stockfish.js 19.0.1 Build: Lite Single-threaded WebAssembly
+
+Stockfish.js is developed and maintained by Nathan Rugg.
+
+Stockfish engine contributors: T. Romstad, M. Costalba, J. Kiiski, G. Linscott and other contributors.
+
+Original Stockfish.js Source: https://github.com/nmrugg/stockfish.js/tree/v19.0.1
+
+Original Stockfish Source: https://github.com/official-stockfish/Stockfish
+
+License: GNU General Public License v3.0 (GPL-3.0).
+
+License file: COPYING.txt
+
+This project uses third-party Stockfish engine files. Stockfish is not developed by the I.M.Nafees3 project.
