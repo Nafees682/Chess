@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>I.M.Nafees3 Chess</title>
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#home">♞ NAFEES <b>CHESS WORLD</b></a><div class="top-actions"><button class="secondary" id="social-open" type="button">Friends</button><button class="secondary" id="account-open" type="button">Account</button></div></header>
+
+
+<div class="account-overlay" id="account-overlay" role="dialog" aria-modal="true" aria-label="Player account">
+ <div class="account-card"><button class="secondary account-close" id="account-close" type="button">✕</button><h2>Player Account</h2><p id="account-state">Sign in or create your IMNafees3 Chess account.</p>
+ <input id="account-name" type="text" autocomplete="name" placeholder="Player name (for sign up)">
+ <input id="account-email" type="email" autocomplete="email" placeholder="Email address">
+ <input id="account-password" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)">
+ <div class="account-actions"><button class="primary" id="account-signup" type="button">Sign Up</button><button class="secondary" id="account-login" type="button">Log In</button><button class="secondary" id="account-logout" type="button" style="display:none">Log Out</button></div>
+ <div class="account-message" id="account-message" aria-live="polite"></div>
+ </div>
+</div>
+
+<nav class="main-nav" id="main-nav" aria-label="Main navigation">
+<button data-page="home" class="nav-item active">Home</button><button data-page="play" class="nav-item">Play</button><button data-page="friends" class="nav-item">Friends</button><button data-page="history" class="nav-item">History</button><button data-page="analysis" class="nav-item">Analysis</button><button data-page="notifications" class="nav-item">Notifications</button><button data-page="profile" class="nav-item">Profile</button><button data-page="settings" class="nav-item">Settings</button>
+</nav>
+<section class="page" id="page-home"><div class="home-wrap"><p class="eyebrow">NAFEES CHESS WORLD</p><h1>Home</h1><button class="primary home-play" id="home-play">Play</button><div class="home-shortcuts"><button class="secondary" id="home-online">Play Online</button><button class="secondary" id="home-computer">Play Computer</button><button class="secondary" id="home-friends">Friends</button><button class="secondary" id="home-history">Game History</button></div><div class="home-grid"><section class="home-card"><h2>Online Friends</h2><div id="home-friend-preview" class="muted">Sign in to see friends.</div></section><section class="home-card"><h2>Recent Matches</h2><div id="home-history-preview" class="muted">No recent matches.</div></section></div></div></section>
+<section class="page hidden" id="page-friends"><div class="page-inner"><h1>Friends</h1><p class="muted">Find friends and play online.</p><button class="primary" id="open-friends-page">Open Friends</button></div></section>
+<section class="page hidden" id="page-history"><div class="page-inner"><h1>Game History</h1><div id="history-page-list" class="page-list">Sign in to view your last 3 matches.</div></div></section>
+<section class="page hidden" id="page-analysis"><div class="page-inner"><h1>Analysis</h1><label for="analysis-pgn">Paste PGN</label><textarea id="analysis-pgn" rows="7" placeholder="Paste one game in PGN format"></textarea><div class="inline-actions"><button class="secondary" id="analysis-file-button">Upload PGN</button><input id="analysis-file" type="file" accept=".pgn,text/plain" hidden><button class="primary" id="analysis-run">Game Review</button></div><div id="analysis-status" class="muted">Load one PGN game to begin.</div><div id="analysis-results"></div></div></section>
+<section class="page hidden" id="page-notifications"><div class="page-inner"><h1>Notifications</h1><div id="notifications-list" class="page-list">No new notifications.</div></div></section>
+<section class="page hidden" id="page-profile"><div class="page-inner"><h1>Profile</h1><div id="profile-content" class="page-list">Sign in to view your profile.</div><div class="home-shortcuts"><button class="secondary" id="profile-settings">Settings</button><button class="secondary" id="profile-notifications">Notifications</button></div></div></section>
+<section class="page hidden" id="page-settings"><div class="page-inner"><h1>Settings</h1><div class="settings-grid">
+<label class="setting-row">Premoves <input type="checkbox" id="setting-premoves" checked></label>
+<label class="setting-row">Auto-Queen <input type="checkbox" id="setting-autoqueen" checked></label>
+<label class="setting-row">Last Move Highlight <input type="checkbox" id="setting-lastmove" checked></label>
+<label class="setting-row">Legal Move Highlight <input type="checkbox" id="setting-legal" checked></label>
+<label class="setting-row">Board Coordinates <input type="checkbox" id="setting-coords" checked></label>
+<label class="setting-row">Move Sound <input type="checkbox" id="setting-sound" checked></label>
+<label class="setting-row">Move Animation <input type="checkbox" id="setting-animation" checked></label>
+<label class="setting-row">Board Theme <select id="setting-theme"><option value="classic">Classic Green</option><option value="wood">Wood</option><option value="ocean">Ocean Blue</option><option value="brown">Brown</option></select></label>
+<label class="setting-row">Pieces <select id="setting-pieces"><option value="staunton">Classic Staunton</option><option value="flat">Flat 2D</option></select></label>
+<label class="setting-row">Appearance <select id="setting-appearance"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+</div><p class="muted" id="settings-status">Settings save automatically on this device.</p></div></section>
+<div id="page-play" class="page hidden"><nav class="tabs"><button class="tab active" id="play-tab">♟ Play</button><button class="tab" id="pgn-tab">▤ PGN &amp; Review</button></nav>
+<main class="app" id="play-panel"><section>
+<div class="heading"><div><p class="eyebrow">I.M.NAFEES3 CHESS</p><h1>♟ Match</h1></div><button class="secondary" id="leave-match">⚙</button></div>
+<div class="opponent-strip"><div class="avatar bot-avatar">♛</div><div class="opponent-info"><strong>I.M.Nafees3 Engine <span id="bot-rating">1600</span></strong><small id="bot-label">Level 5 · Stockfish 19 Lite</small></div></div>
+<div class="bot-chat"><div id="bot-speech">You’ve made your move. Now I’ll make mine.</div><div id="bot-taunt">Let’s play a good game.</div></div>
+<div class="clockrow top-clock"><span class="turn">Black</span><div class="clock" id="black-clock">10:00</div><span class="turn" id="turn-label">Start a game</span></div>
+<div class="board-frame"><div class="board" id="board" aria-label="Chessboard"></div><div class="bottom-coords" id="files"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div></div>
+<div class="clockrow bottom-clock"><span class="turn">White</span><div class="clock" id="white-clock">10:00</div><span class="turn">Player</span></div>
+<div class="player you-strip"><div class="avatar">♙</div><div class="info"><strong>You</strong><small id="you-label">Playing as White</small></div><div class="rating">YOU</div></div>
+
+</section>
+<aside class="side"><div class="options-panel-head"><strong>Match Options</strong><button class="secondary" id="close-options" type="button" aria-label="Close options">✕ Close</button></div><div class="section"><h2>Game settings</h2>
+<label>Time control</label><select id="mode"><option value="1,0">Bullet · 1 + 0</option><option value="3,0">Blitz · 3 + 0</option><option value="3,2">Blitz · 3 + 2</option><option value="5,0">Blitz · 5 + 0</option><option value="10,0" selected>Rapid · 10 + 0</option><option value="10,5">Rapid · 10 + 5</option><option value="15,10">Rapid · 15 + 10</option><option value="30,0">Classical · 30 + 0</option><option value="custom">Custom</option></select>
+<div id="custom" class="hidden"><label>Minutes</label><input id="mins" type="number" min="1" max="180" value="10"><label>Increment seconds</label><input id="inc" type="number" min="0" max="60" value="0"></div>
+<label>Engine strength</label><select id="level"><option value="1">Level 1 · Beginner </option><option value="2">Level 2 </option><option value="3">Level 3 </option><option value="4">Level 4 </option><option value="5" selected>Level 5 </option><option value="6">Level 6 </option><option value="7">Level 7 </option><option value="8">Level 8 </option><option value="9">Level 9 </option><option value="10">Level 10 </option></select>
+<label>Play as</label><select id="color"><option value="w">White</option><option value="b">Black</option></select>
+<label>Game mode</label><select id="game-mode"><option value="normal">Player vs Bot</option><option value="botbot">Bot vs Bot</option></select>
+<div id="botbot-settings" class="hidden"><label>White Bot</label><select id="white-bot-name"><option>Bot A</option><option>Bot B</option></select><label>White Bot Level</label><select id="white-bot-level"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="9" selected>Level 9</option><option value="10">Level 10</option></select><label>Black Bot</label><select id="black-bot-name"><option>Bot B</option><option>Bot A</option></select><label>Black Bot Level</label><select id="black-bot-level"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="9">Level 9</option><option value="10" selected>Level 10</option></select><p class="note">Both engines play while this page remains open.</p></div>
+<button class="primary" id="start">Start Game</button><div class="note" id="botbot-status" aria-live="polite"></div><p class="note">Powered by Stockfish 19 Lite. Engine files must be hosted beside this page.</p><p class="note">Engine: Stockfish 19 Lite · GPL-3.0 · <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.1" target="_blank" rel="noopener" style="color:var(--accent)">Source</a></p></div>
+<div class="section"><h2>Move history <small id="count" class="note">0 moves</small></h2><div class="moves" id="moves">Moves will appear here.</div></div>
+<div class="buttons"><button class="secondary" id="undo">↶ Undo</button><button class="secondary" id="flip">⇅ Flip board</button><button class="secondary" id="resign">⚑ Resign</button><button class="secondary" id="restart">⟳ Restart</button></div>
+<div class="section" id="pro-tools"><h2>Game Tools</h2>
+<div class="tool-grid">
+<button class="secondary" id="hint-side">✦ Hint</button><button class="secondary" id="copy-fen">Copy FEN</button>
+<button class="secondary" id="download-pgn">Download PGN</button><button class="secondary" id="fullscreen-btn">⛶ Fullscreen</button>
+<button class="secondary" id="sound-toggle">🔊 Sound: On</button><button class="secondary" id="coords-toggle">Coordinates: On</button>
+<button class="secondary" id="legal-toggle">Legal hints: On</button><button class="secondary" id="save-game">Save game</button>
+<button class="secondary" id="load-game">Load saved</button><button class="secondary" id="clear-save">Clear saved</button>
+</div>
+
+<div class="material-line" id="material-line">Material balance: Equal</div><div class="tool-status" id="tool-status" aria-live="polite"></div><p class="note">Keyboard: H = Hint · U = Undo · F = Flip · Esc = Close options</p>
+
+</div>
+<div class="status" id="status">Choose your settings and start a new game.</div></aside></main>
+<div class="match-dock hidden" id="match-dock"><button id="pgn-dock" class="hidden"></button></div>
+<main class="pgn-panel hidden" id="pgn-panel">
+  <div class="pgn-head"><div><p class="eyebrow">GAME EXPORT</p><h1>Game PGN</h1><p class="note">Copy this PGN into your preferred chess analysis tool.</p></div><div class="pgn-actions"><button class="secondary" id="refresh-pgn">↻ Update</button><button class="primary copy-btn" id="copy-pgn">Copy PGN</button></div></div>
+  <div class="pgn-meta" id="pgn-meta">No moves yet.</div>
+  <textarea id="pgn-text" spellcheck="false" readonly placeholder="Moves will appear here as PGN."></textarea>
+  <div class="pgn-help"><b>Import:</b> Copy the PGN and import it into a chess analysis tool. Refresh after additional moves.</div>
+  <button class="secondary" id="back-to-game">← Back to game</button>
+</main></div>
+<div id="game-end-overlay" class="game-end-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="game-end-title">
+  <div class="game-end-card">
+    <div class="game-end-icon">♟</div>
+    <p class="eyebrow">I.M.NAFEES3 CHESS</p>
+    <h2 id="game-end-title">Match finished</h2>
+    <p id="game-end-message" class="game-end-message">Game over</p>
+    <div class="game-end-result" id="game-end-result">1-0</div>
+    <button class="primary" id="end-review">Game Review</button><button class="secondary" id="end-copy-pgn">Copy PGN</button><button class="secondary" id="end-rematch">Rematch</button><button class="secondary end-new-game" id="end-new-game">New Game</button><button class="secondary" id="end-home">Back to Home</button>
+  </div>
+</div>
+<div class="promotion-overlay hidden" id="promotion-overlay"><div class="promotion-card"><h3>Promote pawn</h3><div class="promotion-options"><button data-promo="q">♕ Queen</button><button data-promo="r">♖ Rook</button><button data-promo="b">♗ Bishop</button><button data-promo="n">♘ Knight</button></div></div></div>
+
+
+
+
+
+<div class="social-overlay" id="social-overlay">
+ <section class="social-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Friends & Online Chess</h2><button class="secondary" id="social-close">Close</button></div>
+  <div class="social-muted" id="social-user-state">Sign in to use Friends and Online Play.</div>
+  <h3>Find a friend by username</h3>
+  <div class="social-row"><input id="friend-username" placeholder="Enter exact username"><button class="primary" id="friend-add">Add Friend</button></div>
+  <h3>Friend requests</h3><div class="social-list" id="friend-requests"><div class="social-muted">No requests loaded.</div></div>
+  <h3>Your friends</h3><div class="social-list" id="friend-list"><div class="social-muted">No friends loaded.</div></div>
+  <h3>Incoming Challenges</h3><div class="social-list" id="online-invites"><div class="social-muted">No pending challenges.</div></div>
+  <h3>Online Play</h3>
+  <div class="room-panel">
+   <h4>Create Online Room</h4>
+   <div class="room-fields">
+    <label>Time Control<select id="room-time"><option value="1,0">Bullet · 1+0</option><option value="3,0">Blitz · 3+0</option><option value="3,2">Blitz · 3+2</option><option value="5,0">Blitz · 5+0</option><option value="10,0" selected>Rapid · 10+0</option><option value="10,5">Rapid · 10+5</option><option value="15,10">Rapid · 15+10</option><option value="30,0">Classical · 30+0</option></select></label>
+    <label>Your Color<select id="room-color"><option value="w">White</option><option value="b">Black</option><option value="random">Random</option></select></label>
+   </div>
+   <button class="primary" id="room-create" type="button">Create a Room</button>
+   <div id="room-created" class="room-created hidden"><span>Your Room PIN</span><strong id="room-pin-display">------</strong><button class="secondary" id="room-copy" type="button">Copy PIN</button></div>
+   <div class="room-divider">OR JOIN A ROOM</div>
+   <div class="social-row"><input id="room-pin-input" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit PIN"><button class="primary" id="room-join" type="button">Join</button></div>
+   <p class="social-muted" id="room-status" aria-live="polite">Create a room and share its PIN, or enter a friend's PIN.</p>
+  </div>
+  <div class="social-muted" style="margin-top:12px">Or challenge a friend directly by username.</div>
+  <div class="social-row" style="margin-top:8px"><input id="challenge-username" placeholder="Friend username"><button class="primary" id="challenge-send">Challenge</button></div>
+  <div class="social-msg" id="social-message" aria-live="polite"></div>
+  <h3>Last 3 matches</h3><div class="social-list" id="game-history"><div class="social-muted">Sign in to view history.</div></div>
+ </section>
+</div>
+
+
+<div class="bot-viewer" id="bot-viewer"><section class="bot-viewer-card"><div class="bot-viewer-head"><b id="bot-viewer-title">Bot Match</b><button class="secondary" id="bot-viewer-close">Close</button></div><div id="bot-viewer-state" class="note">Connecting…</div><div id="bot-viewer-board" class="bot-viewer-board"></div><div id="bot-viewer-moves" class="bot-viewer-moves"></div><button class="primary hidden" id="bot-viewer-copy-pgn">Copy PGN</button></section></div>
+
+<!-- Firebase compat SDK: account authentication and player profile storage -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+
+
+  <script src="app.js"></script>
+</body></html>
